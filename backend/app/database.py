@@ -1,21 +1,23 @@
+
+import os
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import declarative_base, sessionmaker
 
-# Database URL
-DATABASE_URL = "sqlite:///./smart_cv.db"
+if os.getenv("VERCEL"):
+    DATABASE_URL = "sqlite:////tmp/smart_cv.db"
+else:
+    DATABASE_URL = "sqlite:///./smart_cv.db"
 
-# Create database engine
 engine = create_engine(
     DATABASE_URL,
     connect_args={"check_same_thread": False}
 )
 
-# Create database sessions
 SessionLocal = sessionmaker(
     autocommit=False,
     autoflush=False,
     bind=engine
 )
 
-# Base class for database models
 Base = declarative_base()
