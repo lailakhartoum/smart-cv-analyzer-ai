@@ -3,34 +3,54 @@ from app.skills_extractor import extract_skills
 
 
 SKILL_ALIASES = {
+    # Web Development
     "reactjs": "react",
     "react.js": "react",
     "node.js": "nodejs",
-    "scikit-learn": "sklearn",
-    "sklearn": "scikit-learn",
 
+    # Machine Learning
     "apprentissage automatique": "machine learning",
+    "apprentissage machine": "machine learning",
     "apprentissage profond": "deep learning",
+    "apprentissage par renforcement": "reinforcement learning",
+
+    # Data Science
     "analyse de données": "data analysis",
+    "analyse des données": "data analysis",
+    "data analytics": "data analysis",
     "science des données": "data science",
+    "visualisation des données": "data visualization",
+    "modélisation prédictive": "predictive modeling",
+    "analyse statistique": "statistical analysis",
+
+    # Artificial Intelligence
     "intelligence artificielle": "artificial intelligence",
+    "ia": "artificial intelligence",
+
+    # NLP
     "traitement automatique du langage naturel": "nlp",
     "natural language processing": "nlp",
+
+    # Other
+    "scikit-learn": "scikit-learn",
+    "sklearn": "scikit-learn",
+    "powerbi": "power bi",
+    "github": "github",
     "résolution de problèmes": "problem solving",
     "travail en équipe": "teamwork",
-
-    "powerbi": "power bi",
-    "github": "git github",
+    "esprit d'équipe": "teamwork",
+    "gestion du temps": "time management",
+    "capacité d'adaptation": "adaptation",
 }
 
 
-# Relationships do NOT mean that two skills are identical.
-# They provide additional context for future recommendations.
 SKILL_RELATIONSHIPS = {
     "python": ["pandas", "numpy", "scikit-learn"],
     "data analysis": ["pandas", "numpy", "sql"],
     "machine learning": ["python", "scikit-learn", "tensorflow", "pytorch"],
     "deep learning": ["tensorflow", "pytorch"],
+    "data science": ["python", "pandas", "numpy"],
+    "artificial intelligence": ["machine learning", "deep learning", "nlp"],
 }
 
 

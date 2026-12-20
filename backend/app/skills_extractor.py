@@ -22,14 +22,37 @@ SKILLS = {
     ],
 
     "AI & Data Science": [
-        "machine learning", "deep learning",
-        "data analysis", "data science", "nlp",
+        "artificial intelligence",
+        "intelligence artificielle",
+        "ai", "ia",
+        "machine learning",
+        "apprentissage automatique",
+        "apprentissage machine",
+        "deep learning",
+        "apprentissage profond",
+        "data analysis",
+        "analyse de données",
+        "analyse des données",
+        "data analytics",
+        "data science",
+        "science des données",
+        "nlp",
+        "traitement automatique du langage naturel",
+        "natural language processing",
         "tensorflow", "scikit-learn", "keras",
         "pandas", "numpy", "pytorch",
-        "computer vision", "reinforcement learning",
+        "computer vision",
+        "vision par ordinateur",
+        "reinforcement learning",
+        "apprentissage par renforcement",
         "mlops", "big data", "hadoop",
         "apache spark", "opencv",
-        "data visualization", "predictive modeling"
+        "data visualization",
+        "visualisation des données",
+        "predictive modeling",
+        "modélisation prédictive",
+        "statistical analysis",
+        "analyse statistique"
     ],
 
     "Cloud & DevOps": [
@@ -49,7 +72,12 @@ SKILLS = {
         "communication", "autonomie",
         "organisation", "adaptation",
         "travail en équipe", "teamwork",
-        "problem solving", "résolution de problèmes"
+        "problem solving",
+        "résolution de problèmes",
+        "gestion du temps",
+        "time management",
+        "esprit d'équipe",
+        "capacité d'adaptation"
     ]
 }
 
