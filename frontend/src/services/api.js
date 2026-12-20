@@ -3,7 +3,6 @@ const API_URL = "http://127.0.0.1:8000";
 
 export async function uploadCV(file) {
   const formData = new FormData();
-
   formData.append("file", file);
 
   const response = await fetch(`${API_URL}/upload-cv`, {
@@ -39,3 +38,22 @@ export async function matchJob(analysisId, jobDescription) {
   return response.json();
 }
 
+export async function askCareerAssistant(analysisId, question) {
+  const response = await fetch(`${API_URL}/career-assistant`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({
+      analysis_id: analysisId,
+      question: question,
+    }),
+  });
+
+  if (!response.ok) {
+    const error = await response.json();
+    throw new Error(error.detail || "Career Assistant request failed");
+  }
+
+  return response.json();
+}

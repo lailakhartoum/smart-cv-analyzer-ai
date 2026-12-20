@@ -16,6 +16,8 @@ from app.job_matcher import match_job_description
 from pydantic import BaseModel
 
 from fastapi.middleware.cors import CORSMiddleware
+from app.career_assistant import get_career_advice
+
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -38,6 +40,10 @@ app.add_middleware(
 class JobMatchRequest(BaseModel):
     analysis_id: int
     job_description: str
+
+class CareerAssistantRequest(BaseModel):
+    analysis_id: int
+    question: str
 
 @app.get("/")
 def home():
@@ -239,6 +245,33 @@ def match_job(request: JobMatchRequest):
             "analysis_id": analysis.id,
             "filename": analysis.filename,
             "matching_result": result
+        }
+
+    finally:
+        db.close()
+
+#ajouter API de carrer assistant
+@app.post("/career-assistant")
+def career_assistant(request: CareerAssistantRequest):
+    db = SessionLocal()
+    try:
+        analysis = db.query(CVAnalysis).filter(
+            CVAnalysis.id == request.analysis_id
+        ).first()
+
+        if analysis is None:
+            raise HTTPException(
+                status_code=404,
+                detail="CV analysis not found."
+            )
+
+        advice = get_career_advice(request.question, analysis)
+
+        return {
+            "analysis_id": analysis.id,
+            "filename": analysis.filename,
+            "question": request.question,
+            "answer": advice
         }
 
     finally:

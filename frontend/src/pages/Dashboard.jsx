@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { uploadCV, matchJob } from "../services/api";
-
+import CareerAssistant from "../components/CareerAssistant";
 function Dashboard() {
     const [file, setFile] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -193,7 +193,7 @@ function Dashboard() {
                             htmlFor="cv-file"
                             className="inline-flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white px-6 py-3 rounded-xl cursor-pointer font-medium transition-all shadow-lg shadow-purple-900/30"                        >
                             <Upload size={20} />
-                            Choose PDF File
+                            Upload 
                         </label>
 
                         {file && (
@@ -213,7 +213,7 @@ function Dashboard() {
                                 Analyzing...
                             </span>
                         ) : (
-                            "Upload and Analyze"
+                            "Analyze"
                         )}
                     </button>
 
@@ -454,6 +454,14 @@ function Dashboard() {
                 )}
 
             </div>
+{/* AI Career Assistant */}
+{result && (
+    //<CareerAssistant analysisId={result.analysis_id} />
+    <div className="w-full max-w-8xl mx-auto">
+    <CareerAssistant analysisId={result.analysis_id} />
+</div>
+)}
+
         </div>
     );
 }
