@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://smart-cv-analyzer-api.vercel.app";
 
 export async function uploadCV(file) {
   const formData = new FormData();
